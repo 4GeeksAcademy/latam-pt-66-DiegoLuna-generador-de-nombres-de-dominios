@@ -9,10 +9,7 @@ function domain () {
     let noun = ['jogger', 'racoon'];
     let ext = ['.com', '.net', '.us', '.io'];
 
-    let com = [];
-    let net = [];
-    let us = [];
-    let io = [];
+    const domainExt = {'.com': [], '.net': [], '.us':[], '.io': []}
 
     let count = 0;
 
@@ -20,28 +17,21 @@ function domain () {
         for (let j of adj) {
             for (let k of noun) {
                 for (let l of ext) {
-                  console.log(`${[i]}${[j]}${[k]}${[l]}`);
+                  const domainName = `${i}${j}${k}${l}`;
+                  console.log(domainName);
                   count++;
-                  if((`${[i]}${[j]}${[k]}${[l]}`).includes('.com')){
-                    com.push(`${[i]}${[j]}${[k]}${[l]}`);
-                  }
-                  if((`${[i]}${[j]}${[k]}${[l]}`).includes('.net')){
-                    net.push(`${[i]}${[j]}${[k]}${[l]}`);
-                  }
-                  if((`${[i]}${[j]}${[k]}${[l]}`).includes('.us')){
-                    us.push(`${[i]}${[j]}${[k]}${[l]}`);
-                  }
-                  if((`${[i]}${[j]}${[k]}${[l]}`).includes('.io')){
-                    io.push(`${[i]}${[j]}${[k]}${[l]}`);
+
+                  if (domainExt[l]) {
+                    domainExt[l].push(domainName);
                   }
                 }
             }
         }
     }
-    console.log(com);
-    console.log(net);
-    console.log(us);
-    console.log(io);
+    console.log(domainExt['.com']);
+    console.log(domainExt['.net']);
+    console.log(domainExt['.us']);
+    console.log(domainExt['.io']);
     console.log(`The total is ${count}`)
 }
 
